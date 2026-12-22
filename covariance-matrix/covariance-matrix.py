@@ -1,28 +1,14 @@
 import numpy as np
 
-def covariance_matrix(X):
+def covariance_matrix(X: list) -> np.ndarray:
     """
-    Compute covariance matrix from dataset X.
+    Returns the covariance matrix as a NumPy array.
     """
     # Write code here
-    # [[2,3],
-    #  [4,5]]
+    X = np.array(X)  # given list converted into NumPy array
 
-    X = np.asarray(X)
-    # Total data
-    N = X.shape[0]
-
-    if N < 2  or X.ndim < 2:
-        return None
+    # calculate centered data
+    Xc = X - np.mean(X, axis=0)
     
-    # Step 1: center the data
-    mu = np.mean(X, axis=0)
-    X_centered = X - mu
-
-    # Step 2: Compute Covariance Matrix
-    summation = (1/(N-1)) * (X_centered.T @ X_centered)
-
-    # result
-    return summation
-    
-    
+    E = (Xc.T @ Xc) / (X.shape[0] - 1)
+    return E
